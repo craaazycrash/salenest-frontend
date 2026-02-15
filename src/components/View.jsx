@@ -1,55 +1,3 @@
-// import React, { useEffect, useState } from 'react'
-// import { Form } from '../components/Form'
-// import axios from 'axios'
-// import { useContext } from "react";
-// import { CartContext } from "../context/Cartcontext";
-
-
-// export const View = () => {
-//     const [viewdata, setViewdata] = useState([])
-//     const [editdata, setEditdata] = useState(null)
-//     const { addToCart } = useContext(CartContext);
-
-//     console.log(editdata);
-    
-//     useEffect(()=>{
-//         handlefetch();
-//     },[])
-
-//     async function handlefetch() {
-//         const res = await axios.get("http://localhost:10000/getting/");
-//         setViewdata(res.data);
-//     }
-
-//     async function handledelete(datas) {
-//         await axios.delete(`http://localhost:10000/deleting/${datas._id}`).then((res)=>{
-//             alert(res.data);
-//             handlefetch();
-//         })
-//     }
-
-
-//   return (
-//     <div>
-//         <Form editdata = {editdata} handlefetch = {()=> handlefetch()}></Form>
-//         {
-//             viewdata.map((dd)=>
-//             <div key={dd._id}>
-//                 <img src={dd.itemImage} alt="" />
-//                 <h5>{dd.itemName}</h5>
-//                 <h5>{dd.itemPrice}</h5>
-//                 <button onClick={()=>setEditdata(dd)}>EDIT</button>
-//                 <button onClick={()=>handledelete(dd)}>DELETE</button>
-//                 <button onClick={() => addToCart(dd)}>Add to Cart</button>
-
-//             </div>
-//             )
-//         }
-//     </div>
-//   )
-// }
-
-
 import React, { useEffect, useState } from 'react'
 import { Form } from '../components/Form'
 import axios from 'axios'
@@ -69,7 +17,7 @@ export const View = () => {
     async function handlefetch() {
         try {
             setLoading(true);
-            const res = await axios.get("http://localhost:10000/getting/");
+            const res = await axios.get("https://salenest-backend-1.onrender.com/getting/");
             setViewdata(res.data);
         } catch (error) {
             console.error("Error fetching products:", error);
@@ -85,7 +33,7 @@ export const View = () => {
         }
 
         try {
-            await axios.delete(`http://localhost:10000/deleting/${datas._id}`);
+            await axios.delete(`https://salenest-backend-1.onrender.com/${datas._id}`);
             alert("Product deleted successfully!");
             handlefetch();
         } catch (error) {
@@ -96,7 +44,6 @@ export const View = () => {
 
     const handleAddToCart = (item) => {
         addToCart(item);
-        // Optional: Show success message
         alert(`${item.itemName} added to cart!`);
     }
 

@@ -1,28 +1,19 @@
-/* ========================================
-   🌙 CYBER PURPLE DARK THEME - PREMIUM
-   Ultra-modern dark theme with purple accents
-   ======================================== */
-
 :root {
-  /* Background Colors */
   --bg-dark: #0a0e27;
   --bg-darker: #060817;
   --card-bg: #141829;
   --card-hover: #1a1f3a;
   
-  /* Text Colors */
   --text-primary: #e2e8f0;
   --text-secondary: #94a3b8;
   --text-muted: #64748b;
   
-  /* Accent Colors */
   --purple-primary: #a855f7;
   --purple-light: #c084fc;
   --indigo: #6366f1;
   --pink: #ec4899;
   --cyan: #06b6d4;
   
-  /* Borders */
   --border-color: #1e293b;
   --border-light: #334155;
 }
@@ -40,7 +31,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ===== NAVBAR ===== */
 .navbar {
   background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
   box-shadow: 0 4px 20px rgba(168, 85, 247, 0.3);
@@ -107,7 +97,6 @@ body {
   box-shadow: 0 0 10px rgba(236, 72, 153, 0.8);
 }
 
-/* ===== SHOP PAGE ===== */
 .shop-page,
 .cart-page,
 .checkout-page,
@@ -118,7 +107,6 @@ body {
   min-height: 100vh;
 }
 
-/* ===== FORM SECTION ===== */
 .product-form-section {
   background: var(--card-bg);
   border-radius: 16px;
@@ -186,7 +174,6 @@ body {
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s;
-  box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
 }
 
 .form-submit-btn:hover,
@@ -200,7 +187,6 @@ body {
   transform: translateY(0);
 }
 
-/* ===== PRODUCT CARDS ===== */
 .products-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -250,13 +236,10 @@ body {
 .product-price {
   font-size: 22px;
   font-weight: 700;
-  background: linear-gradient(135deg, #a855f7, #ec4899);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #a855f7;
   margin: 0 0 15px 0;
 }
 
-/* ===== BUTTONS ===== */
 .product-actions {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -299,14 +282,12 @@ body {
   background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
   color: white;
   grid-column: 1 / -1;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
 }
 
 .btn-add-cart:hover {
   box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
 }
 
-/* ===== CART ===== */
 .cart-item {
   display: flex;
   gap: 15px;
@@ -348,7 +329,6 @@ body {
   box-shadow: 0 4px 12px rgba(168, 85, 247, 0.5);
 }
 
-/* ===== CHECKOUT ===== */
 .payment-option {
   background: var(--card-bg);
   border: 2px solid var(--border-color);
@@ -369,7 +349,6 @@ body {
   box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
 }
 
-/* ===== SALES ===== */
 .sale-card {
   background: var(--card-bg);
   border-radius: 12px;
@@ -403,7 +382,6 @@ body {
   border: 1px solid rgba(168, 85, 247, 0.3);
 }
 
-/* ===== EMPTY STATE ===== */
 .empty-products,
 .cart-empty {
   text-align: center;
@@ -419,7 +397,6 @@ body {
   filter: grayscale(1);
 }
 
-/* ===== RESPONSIVE ===== */
 @media (min-width: 600px) {
   .products-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -438,7 +415,6 @@ body {
   }
 }
 
-/* ===== SCROLLBAR ===== */
 ::-webkit-scrollbar {
   width: 10px;
 }
@@ -456,7 +432,6 @@ body {
   background: linear-gradient(135deg, #c084fc, #818cf8);
 }
 
-/* ===== ANIMATIONS ===== */
 @keyframes fadeIn {
   from {
     opacity: 0;

@@ -60,7 +60,6 @@ PAYMENT METHOD: ${saleData.paymentMethod}
     <div className="success-page">
       <div className="success-container">
         
-        {/* ✅ SUCCESS ANIMATION */}
         <div className="success-icon">
           <div className="checkmark">✓</div>
         </div>
@@ -70,7 +69,6 @@ PAYMENT METHOD: ${saleData.paymentMethod}
           Your transaction has been completed successfully
         </p>
 
-        {/* ✅ TRANSACTION DETAILS */}
         <div className="transaction-details">
           <h3>Transaction Details</h3>
           
@@ -102,7 +100,6 @@ PAYMENT METHOD: ${saleData.paymentMethod}
           </div>
         </div>
 
-        {/* ✅ ITEMS LIST */}
         <div className="items-list">
           <h4>Items Purchased</h4>
           {saleData.items.map((item, index) => (
@@ -113,7 +110,6 @@ PAYMENT METHOD: ${saleData.paymentMethod}
           ))}
         </div>
 
-        {/* ✅ ACTION BUTTONS */}
         <div className="success-actions">
           <button className="download-btn" onClick={downloadBill}>
             📄 Download Bill

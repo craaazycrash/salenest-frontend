@@ -1,42 +1,3 @@
-// import { useEffect, useState } from "react";
-// import axios from "axios";
-
-// function DailySales() {
-//   const [sales, setSales] = useState([]);
-
-//   useEffect(() => {
-//     fetchSales();
-//   }, []);
-
-//   const fetchSales = async () => {
-//     const res = await axios.get("http://localhost:10000/sales");
-//     setSales(res.data);
-//   };
-
-//   const totalRevenue = sales.reduce(
-//     (total, sale) => total + sale.totalAmount,
-//     0
-//   );
-
-//   return (
-//     <div>
-//       <h2>Daily Sales</h2>
-
-//       {sales.map(sale => (
-//         <div key={sale._id}>
-//           <p>{new Date(sale.date).toLocaleString()}</p>
-//           <p>₹{sale.totalAmount}</p>
-//         </div>
-//       ))}
-
-//       <h3>Total Revenue: ₹{totalRevenue}</h3>
-//     </div>
-//   );
-// }
-
-// export default DailySales;
-
-
 import { useEffect, useState } from "react";
 import axios from "axios";
 import "./DailySales.css";
@@ -54,7 +15,7 @@ function DailySales() {
   const fetchSales = async () => {
     try {
       setLoading(true);
-      const res = await axios.get("http://localhost:10000/sales");
+      const res = await axios.get("https://salenest-backend-1.onrender.com/sales");
       setSales(res.data);
       setFilteredSales(res.data);
     } catch (error) {
@@ -113,7 +74,6 @@ function DailySales() {
   return (
     <div className="daily-sales-page">
       
-      {/* ✅ HEADER WITH STATS */}
       <div className="sales-header">
         <h2>Daily Sales</h2>
         
@@ -138,7 +98,6 @@ function DailySales() {
         </div>
       </div>
 
-      {/* ✅ DATE FILTER */}
       <div className="filter-section">
         <label htmlFor="date-filter">Filter by Date:</label>
         <div className="filter-controls">
@@ -160,7 +119,6 @@ function DailySales() {
         </div>
       </div>
 
-      {/* ✅ SALES LIST */}
       {filteredSales.length === 0 ? (
         <div className="no-sales">
           <div className="no-sales-icon">📊</div>
@@ -214,7 +172,6 @@ function DailySales() {
                 </div>
               </div>
 
-              {/* ✅ ITEMS BREAKDOWN */}
               <details className="items-breakdown">
                 <summary>View Items</summary>
                 <div className="items-list">
@@ -232,7 +189,6 @@ function DailySales() {
         </div>
       )}
 
-      {/* ✅ SUMMARY FOOTER */}
       {filteredSales.length > 0 && (
         <div className="sales-summary">
           <div className="summary-item">

@@ -20,18 +20,15 @@ function Checkout() {
     setIsProcessing(true);
 
     try {
-      // ✅ Save sale to backend
-      const response = await axios.post("http://localhost:10000/sales", {
+      const response = await axios.post("https://salenest-backend-1.onrender.com/sales", {
         items: cart,
         totalAmount,
         paymentMethod
       });
 
       if (response.data) {
-        // ✅ Clear cart ONLY after successful save
         clearCart();
         
-        // ✅ Navigate to success page with sale data
         navigate("/success", { 
           state: { 
             saleId: response.data._id,
@@ -58,7 +55,6 @@ function Checkout() {
     <div className="checkout-page">
       <div className="checkout-container">
         
-        {/* ✅ ORDER SUMMARY */}
         <div className="order-summary">
           <h2>Order Summary</h2>
           
@@ -77,7 +73,6 @@ function Checkout() {
           </div>
         </div>
 
-        {/* ✅ PAYMENT METHOD SELECTION */}
         <div className="payment-section">
           <h3>Select Payment Method</h3>
           
@@ -106,7 +101,6 @@ function Checkout() {
           </div>
         </div>
 
-        {/* ✅ CASH CONFIRMATION */}
         {paymentMethod === "Cash" && (
           <div className="payment-confirmation cash-confirmation">
             <div className="confirmation-icon">✅</div>
@@ -115,7 +109,6 @@ function Checkout() {
           </div>
         )}
 
-        {/* ✅ UPI QR CODE */}
         {paymentMethod === "UPI" && (
           <div className="payment-confirmation upi-confirmation">
             <h3>Scan QR Code</h3>
@@ -133,7 +126,6 @@ function Checkout() {
           </div>
         )}
 
-        {/* ✅ CONFIRM PAYMENT BUTTON */}
         {paymentMethod && (
           <button 
             className="confirm-payment-btn"

@@ -1,58 +1,3 @@
-// import axios from 'axios';
-// import React, { useEffect, useState } from 'react'
-
-// export const Form = ({editdata, handlefetch}) => {
-//     const [itemImage, setItemImage] = useState('');
-//     const [itemName, setItemName] = useState('');
-//     const [itemPrice, setItemPrice] = useState('');
-
-//     useEffect(()=>{
-//         if(editdata){
-//             setItemImage(editdata.itemImage);
-//             setItemName(editdata.itemName)
-//             setItemPrice(editdata.itemPrice)
-//         }
-//         else{
-//             setItemImage('');
-//             setItemName('')
-//             setItemPrice('')
-//         }
-//     },[editdata])
-
-//     async function handlesubmit(e) {
-//         e.preventDefault();
-//         if (editdata) {
-//             await axios.put(`http://localhost:10000/updating/${editdata._id}`,{itemImage, itemName, itemPrice: Number(itemPrice)}).then((res)=>{
-//                 alert(res.data);
-//                 handlefetch();
-//             })
-//         }
-//         else{
-//             await axios.post("http://localhost:10000/pushing/",{itemImage, itemName, itemPrice}).then((res)=>{
-//                 console.log(res.data);
-//                 handlefetch();
-//                 if (res.data) {
-//                     alert(res.data);
-//                 }
-//                 else{
-//                     alert("Check data");
-//                 }
-//             }) 
-//         }
-//     }
-//   return (
-//     <div>
-//         <form onSubmit={handlesubmit}>
-//             <input type="text" value={itemImage} placeholder="Enter image URL" onChange={(e) => setItemImage(e.target.value)}/>
-//             <input type="text" value={itemName} placeholder='Enter name of the item' onChange={(e)=>setItemName(e.target.value)}/>
-//             <input type="number" value={itemPrice} placeholder='Enter price of the item' onChange={(e)=>setItemPrice(e.target.value)}/>
-//             <button type='submit'>Add</button>
-//         </form>
-//     </div>
-//   )
-// }
-
-
 import axios from 'axios';
 import React, { useEffect, useState } from 'react'
 
@@ -78,7 +23,6 @@ export const Form = ({editdata, handlefetch}) => {
     async function handlesubmit(e) {
         e.preventDefault();
 
-        // Validation
         if (!itemName.trim()) {
             alert("Please enter product name");
             return;
@@ -93,23 +37,20 @@ export const Form = ({editdata, handlefetch}) => {
 
         try {
             if (editdata) {
-                // Update existing product
-                await axios.put(`http://localhost:10000/updating/${editdata._id}`, {
+                await axios.put(`https://salenest-backend-1.onrender.com/updating/${editdata._id}`, {
                     itemImage, 
                     itemName, 
                     itemPrice: Number(itemPrice)
                 }).then((res) => {
                     alert(res.data);
                     handlefetch();
-                    // Clear form after edit
                     setItemImage('');
                     setItemName('');
                     setItemPrice('');
                 })
             }
             else {
-                // Add new product
-                await axios.post("http://localhost:10000/pushing/", {
+                await axios.post("https://salenest-backend-1.onrender.com/pushing/", {
                     itemImage, 
                     itemName, 
                     itemPrice: Number(itemPrice)
@@ -118,7 +59,6 @@ export const Form = ({editdata, handlefetch}) => {
                     handlefetch();
                     if (res.data) {
                         alert(res.data);
-                        // Clear form after successful add
                         setItemImage('');
                         setItemName('');
                         setItemPrice('');

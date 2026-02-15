@@ -82,7 +82,6 @@ function Cart() {
         ))}
       </div>
 
-      {/* ✅ STICKY BOTTOM CHECKOUT */}
       <div className="cart-footer">
         <div className="total-section">
           <span className="total-label">Total Amount</span>
