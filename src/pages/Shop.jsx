@@ -12,7 +12,7 @@ function Shop() {
   }, []);
 
   const fetchProducts = async () => {
-    const res = await axios.get("https://salenest-backend-1.onrender.com/getting");
+  const res = await axios.get(`${import.meta.env.VITE_API_URL}/getting`);
     setProducts(res.data);
   };
 

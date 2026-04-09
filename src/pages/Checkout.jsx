@@ -20,7 +20,7 @@ function Checkout() {
     setIsProcessing(true);
 
     try {
-      const response = await axios.post("https://salenest-backend-1.onrender.com/sales", {
+      await axios.post(`${import.meta.env.VITE_API_URL}/sales`, {
         items: cart,
         totalAmount,
         paymentMethod
@@ -112,19 +112,22 @@ function Checkout() {
         {paymentMethod === "UPI" && (
           <div className="payment-confirmation upi-confirmation">
             <h3>Scan QR Code</h3>
-            <p className="upi-instruction">Ask customer to scan and pay ₹{totalAmount}</p>
-            
+            <p className="upi-instruction">
+              Ask customer to scan and pay ₹{totalAmount}
+            </p>
+
             <div className="qr-container">
-              <img 
-                src="https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg" 
-                alt="UPI QR Code" 
+              <img
+                src={`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(
+                  `upi://pay?pa=noor2411974@okicici&pn=SoapShop&am=${totalAmount}&cu=INR`
+                )}`}
+                alt="UPI QR Code"
                 className="qr-code"
               />
             </div>
-            
-            <p className="qr-note">Sample QR Code - Replace with your UPI QR</p>
           </div>
         )}
+
 
         {paymentMethod && (
           <button 

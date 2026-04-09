@@ -37,8 +37,7 @@ export const Form = ({editdata, handlefetch}) => {
 
         try {
             if (editdata) {
-                await axios.put(`https://salenest-backend-1.onrender.com/updating/${editdata._id}`, {
-                    itemImage, 
+                await axios.put(`${import.meta.env.VITE_API_URL}/updating/${editdata._id}`, {                    itemImage, 
                     itemName, 
                     itemPrice: Number(itemPrice)
                 }).then((res) => {
@@ -50,8 +49,7 @@ export const Form = ({editdata, handlefetch}) => {
                 })
             }
             else {
-                await axios.post("https://salenest-backend-1.onrender.com/pushing/", {
-                    itemImage, 
+                await axios.post(`${import.meta.env.VITE_API_URL}/pushing`, {                    itemImage, 
                     itemName, 
                     itemPrice: Number(itemPrice)
                 }).then((res) => {

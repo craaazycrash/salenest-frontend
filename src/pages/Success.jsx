@@ -16,7 +16,6 @@ function Success() {
   if (!saleData) return null;
 
   const downloadBill = () => {
-    // ✅ Create bill content
     const billContent = `
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
         SALENEST - INVOICE
@@ -44,7 +43,6 @@ PAYMENT METHOD: ${saleData.paymentMethod}
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     `;
 
-    // ✅ Create downloadable text file
     const blob = new Blob([billContent], { type: 'text/plain' });
     const url = window.URL.createObjectURL(blob);
     const link = document.createElement('a');

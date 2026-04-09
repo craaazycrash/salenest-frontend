@@ -15,7 +15,7 @@ function DailySales() {
   const fetchSales = async () => {
     try {
       setLoading(true);
-      const res = await axios.get("https://salenest-backend-1.onrender.com/sales");
+      const res = await axios.get(`${import.meta.env.VITE_API_URL}/sales`);
       setSales(res.data);
       setFilteredSales(res.data);
     } catch (error) {

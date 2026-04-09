@@ -17,8 +17,7 @@ export const View = () => {
     async function handlefetch() {
         try {
             setLoading(true);
-            const res = await axios.get("https://salenest-backend-1.onrender.com/getting/");
-            setViewdata(res.data);
+        const res = await axios.get(`${import.meta.env.VITE_API_URL}/getting`);            setViewdata(res.data);
         } catch (error) {
             console.error("Error fetching products:", error);
             alert("Failed to load products");
@@ -33,7 +32,7 @@ export const View = () => {
         }
 
         try {
-            await axios.delete(`https://salenest-backend-1.onrender.com/${datas._id}`);
+        await axios.delete(`${import.meta.env.VITE_API_URL}/deleting/${datas._id}`);
             alert("Product deleted successfully!");
             handlefetch();
         } catch (error) {
